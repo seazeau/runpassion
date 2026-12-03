@@ -34,6 +34,13 @@ RewriteRule ^ - [L]
 # Ne jamais renvoyer index.html (200 OK) pour un média ou asset manquant : renvoyer une vraie 404
 RewriteRule ^(?:images/|pages/|.*\.(?:webp|jpe?g|png|gif|svg|ico|css|js|woff2?|ttf|map)$) - [R=404,NC,L]
 
+# Version allemande /de et /de/<slug>
+RewriteCond %{DOCUMENT_ROOT}/de/index.html -f
+RewriteRule ^de/?$ de/index.html [L]
+
+RewriteCond %{DOCUMENT_ROOT}/pages/de/$1.html -f
+RewriteRule ^de/([^/]+)/?$ pages/de/$1.html [L]
+
 # Sert la page HTML SEO pré-générée si elle existe dans /pages/<slug>.html
 RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
 RewriteRule ^([^/]+)/?$ pages/$1.html [L]
